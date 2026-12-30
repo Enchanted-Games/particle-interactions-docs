@@ -6,7 +6,7 @@ This page serves as a rough guide to what has changed in v0.11 and how to update
 
 The changes under this section will cause unexpected issues and/or incorrect behaviour for outdated resourcepacks
 
-### Texture config `layer` and `fallback_layer` fields
+### [Texture config](/rp/particle-appearances.html#texture-config-types) `layer` and `fallback_layer` fields
 
 The `layer` and `fallback_layer` fields have been removed from all texture config types. This functionality has been replaced by a new `render_config` field directly in particle appearances.
 
@@ -40,7 +40,7 @@ To update this to v0.11, remove the old fields from the texture config and add t
 ```
 You can find more information about the format of `render_config` on the [particle appearances](/rp/particle-appearances.md) page
 
-### [Events](/rp/events.md)
+### `age_based_x` [events actions](/rp/events.html#action-types)
 - The `multiplier` and `use_initial_value` fields have been removed from all the `age_based_x` event actions (`age_based_scale`, `age_based_alpha`, and `age_based_light_emission`). This functionality can be achieved with two new fields: `remap_min` and `remap_max`.
     - These fields let you have much more control over what value the action interpolates to and from, instead of being limited to interpolating from some value to `0`
 
@@ -139,7 +139,7 @@ The model size of the `spark_shape` particle behaviour type has been adjusted to
 
 ### [Events](/rp/events.md)
 - Added a new event action: `set_facing_camera_mode`
-    
+- The `set_uv` event action has a new boolean field, `modify_mask_uv`, that when set allows you to modify the mask texture uv
 
 ### [Particle tweakers](/rp/particle-tweakers.md)
 

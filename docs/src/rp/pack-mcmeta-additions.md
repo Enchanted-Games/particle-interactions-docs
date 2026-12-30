@@ -1,9 +1,5 @@
 # Pack.mcmeta additions
 
-::: warning
-Pack.mcmeta additions were added in Particle Interactions v0.10.2. Older versions of particle interactions will ignore these fields.
-:::
-
 Particle Interactions adds some extra fields to resourcepack overlays. This allows you to make a pack compatible with multiple versions of Particle Interactions in a similar way as you would for vanilla Minecraft.
 
 ## JSON format

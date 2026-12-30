@@ -81,11 +81,6 @@ Has a random chance to trigger every tick, optionally within a certain lifetime 
 
 ## Action types
 
-::: warning
-In Particle Interactions v0.10.1 and lower, only some action types can be used in certain places.
-`modify_gravity`, `modify_velocity`, `modify_lifetime`, `spawn_particle`, and `kill` can only be used in the `lifetime_events` component. Other action types can only be used in the `events` field of a particle appearance.
-:::
-
 ### `set_appearance` type
 
 Changes the [particle appearance](/rp/particle-appearances) to something else.
@@ -122,15 +117,14 @@ Modifies the particle light emission with math operations.
 
 ### `age_based_scale` type
 
-Sets the particle scale based on its age. If the particle is within the lifetime percentage range specified, a value is calculated from 1 to 0 based on how far along the range it is, called the 'age based value'. This age based value is then multiplied with the `multiplier` and initial scale value if `use_initial_value` is specified.
+Sets the particle scale based on its age. If the particle is within the lifetime percentage range specified, a value is calculated from 0 to 1 based on how far along the range it is, called the 'age based value'. This age based value is then used to interpolate between the value of `remap_min` and `remap_max`.
 
-For a particle with lifetime `100`, age of `75`, initial scale of `1`, `multiplier` of `2`, and `lifetime_percentage_range` of `[0.5, 1]`. The lifetime percentage is calculated as `75/100` = `0.75`; `0.75` is half way between `0.5` and `1` so the age based value works out to be `0.5`. Finally, `0.5` is multiplied by the `multiplier` of `2` to get the final scale, `0.5 * 2 = 1`.
+When the age based value is 0, the output is the value of `remap_min`. When the age based value is 0.5, the output is the value exactly in the middle of `remap_min` and `remap_max`, and so on.
 
 <TreeGroup name="" desc="fields">
-    <TreeField name="multiplier" icon="float" desc="[html]Optional, defaults to <code>1</code>."></TreeField>
-    <TreeField name="use_initial_value" icon="bool" desc="[html]Optional, defaults to <code>true</code>. If true, also uses the scale value from the particle appearance as a multiplier."></TreeField>
     <FloatRangeFormat name="lifetime_percentage_range"></FloatRangeFormat>
-    <TreeField name="remap_min" icon="float" desc="[html]Optional, defaults to <code>1</code>."></TreeField>
+    <TreeField name="remap_min" icon="float|object" desc="[html]Optional, defaults to <code>initial</code> particle property value. A <a href='/rp/events#particle-property-values'>particle property value</a>, or single float acting as a shorthand for the <code>static</code> particle property value"></TreeField>
+    <TreeField name="remap_max" icon="float|object" desc="[html]Optional, defaults to <code>0</code> particle property value. Same format as remap_min"></TreeField>
 </TreeGroup>
 
 ### `age_based_light_emission` type
@@ -138,9 +132,9 @@ For a particle with lifetime `100`, age of `75`, initial scale of `1`, `multipli
 Sets the particle light emission based on its age. This works in the same way as the [`age_based_scale` type](/rp/events#age-based-scale-type).
 
 <TreeGroup name="" desc="fields">
-    <TreeField name="multiplier" icon="float" desc="[html]Optional, defaults to <code>1</code>."></TreeField>
-    <TreeField name="use_initial_value" icon="bool" desc="[html]Optional, defaults to <code>true</code>. If true, also uses the scale value from the particle appearance as a multiplier."></TreeField>
     <FloatRangeFormat name="lifetime_percentage_range"></FloatRangeFormat>
+    <TreeField name="remap_min" icon="int|object" desc="[html]Optional, defaults to <code>initial</code> particle property value. An <a href='/rp/events#integer-particle-property-values'>integer particle property value</a>, or single int acting as a shorthand for the <code>static</code> particle property value"></TreeField>
+    <TreeField name="remap_max" icon="int|object" desc="[html]Optional, defaults to <code>0</code> particle property value. Same format as remap_min"></TreeField>
 </TreeGroup>
 
 ### `age_based_alpha` type
@@ -148,9 +142,9 @@ Sets the particle light emission based on its age. This works in the same way as
 Sets the particle opacity based on its age. This works in the same way as the [`age_based_scale` type](/rp/events#age-based-scale-type).
 
 <TreeGroup name="" desc="fields">
-    <TreeField name="multiplier" icon="float" desc="[html]Optional, defaults to <code>1</code>."></TreeField>
-    <TreeField name="use_initial_value" icon="bool" desc="[html]Optional, defaults to <code>true</code>. If true, also uses the scale value from the particle appearance as a multiplier."></TreeField>
     <FloatRangeFormat name="lifetime_percentage_range"></FloatRangeFormat>
+    <TreeField name="remap_min" icon="float|object" desc="[html]Optional, defaults to <code>initial</code> particle property value. A <a href='/rp/events#particle-property-values'>particle property value</a>, or single float acting as a shorthand for the <code>static</code> particle property value"></TreeField>
+    <TreeField name="remap_max" icon="float|object" desc="[html]Optional, defaults to <code>0</code> particle property value. Same format as remap_min"></TreeField>
 </TreeGroup>
 
 ### `set_uv` type
@@ -159,6 +153,7 @@ Sets the particle uv.
 
 <TreeGroup name="" desc="fields">
     <UVProviderFormat name="uv" desc="A uv provider"></UVProviderFormat>
+    <TreeField name="modify_mask_uv" icon="bool" desc="[html]Optional, defaults to <code>false</code>. If set to true, modifies the mask texture uv instead"></TreeField>
 </TreeGroup>
 
 ### `modify_gravity` type
@@ -198,4 +193,44 @@ Removes the particle. Has no additional fields.
 
 ## Particle property values
 
+### `initial`
 
+Returns the initial property value of the particle appearance. Has no additional fields.
+
+### `static`
+
+Returns a static value
+
+<TreeGroup name="" desc="fields">
+    <TreeField icon="float" name="value" desc="A floating point number"></TreeField>
+</TreeGroup>
+
+### `modify_initial`
+
+Gets the initial property value of the particle appearance and applies a float math modifier to it.
+
+<TreeGroup name="" desc="fields">
+    <FloatMathModifierFormat name="modifier"></FloatMathModifierFormat>
+</TreeGroup>
+
+## Integer particle property values
+
+### `initial`
+
+Returns the initial property value of the particle appearance. Has no additional fields.
+
+### `static`
+
+Returns a static value
+
+<TreeGroup name="" desc="fields">
+    <TreeField icon="int" name="value" desc="An integer number"></TreeField>
+</TreeGroup>
+
+### `modify_initial`
+
+Gets the initial property value of the particle appearance and applies an integer math modifier to it.
+
+<TreeGroup name="" desc="fields">
+    <IntMathModifierFormat name="modifier"></IntMathModifierFormat>
+</TreeGroup>
