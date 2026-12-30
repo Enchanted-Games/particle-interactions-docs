@@ -3,6 +3,7 @@ import { h } from "vue";
 import type { Theme } from "vitepress";
 import DefaultTheme from "vitepress/theme";
 import VersionSwitcher from "@viteplus/versions/components/version-switcher.component.vue";
+import { installVersionFallback } from "@viteplus/versions/fallback";
 import Preview from "../components/Preview.vue";
 import TreeGroup from "../components/TreeGroup.vue";
 import TreeField from "../components/TreeField.vue";
@@ -53,12 +54,18 @@ import SingleEntityPredicateFormat from "../components/formats/predicates/entity
 
 import ParticleDefinitionFormat from "../components/formats/ParticleDefinitionFormat.vue";
 
-import ParticleAppearanceFormat from "../components/formats/appearance/ParticleAppearanceFormat.vue";
+import ParticleAppearanceFormat_0_11 from "../components/formats/appearance/ParticleAppearanceFormat-0-11.vue";
+import ParticleAppearanceFormat_0_10 from "../components/formats/appearance/ParticleAppearanceFormat-0-10.vue";
 
-import TextureConfigFormat from "../components/formats/appearance/texture/TextureConfigFormat.vue";
-import SpritesTextureConfigFormat from "../components/formats/appearance/texture/SpritesTextureConfigFormat.vue";
-import BlockTextureConfigFormat from "../components/formats/appearance/texture/BlockTextureConfigFormat.vue";
-import FluidTextureConfigFormat from "../components/formats/appearance/texture/FluidTextureConfigFormat.vue";
+import TextureConfigFormat_0_10 from "../components/formats/appearance/texture_0_10/TextureConfigFormat.vue";
+import SpritesTextureConfigFormat_0_10 from "../components/formats/appearance/texture_0_10/SpritesTextureConfigFormat.vue";
+import BlockTextureConfigFormat_0_10 from "../components/formats/appearance/texture_0_10/BlockTextureConfigFormat.vue";
+import FluidTextureConfigFormat_0_10 from "../components/formats/appearance/texture_0_10/FluidTextureConfigFormat.vue";
+
+import TextureConfigFormat_0_11 from "../components/formats/appearance/texture_0_11/TextureConfigFormat.vue";
+import SpritesTextureConfigFormat_0_11 from "../components/formats/appearance/texture_0_11/SpritesTextureConfigFormat.vue";
+import BlockTextureConfigFormat_0_11 from "../components/formats/appearance/texture_0_11/BlockTextureConfigFormat.vue";
+import FluidTextureConfigFormat_0_11 from "../components/formats/appearance/texture_0_11/FluidTextureConfigFormat.vue";
 
 import ColourSourceFormat from "../components/formats/appearance/colour/ColourSourceFormat.vue";
 import ConstantColourSourceFormat from "../components/formats/appearance/colour/ConstantColourSourceFormat.vue";
@@ -101,6 +108,8 @@ export default {
   },
   enhanceApp({ app, router, siteData }) {
     app.component("VersionSwitcher", VersionSwitcher);
+    installVersionFallback(router, siteData);
+
     app.component("Preview", Preview);
     app.component("TreeGroup", TreeGroup);
     app.component("TreeField", TreeField);
@@ -151,12 +160,18 @@ export default {
 
     app.component("ParticleDefinitionFormat", ParticleDefinitionFormat);
 
-    app.component("ParticleAppearanceFormat", ParticleAppearanceFormat);
+    app.component("ParticleAppearanceFormat-0-11", ParticleAppearanceFormat_0_11);
+    app.component("ParticleAppearanceFormat-0-10", ParticleAppearanceFormat_0_10);
 
-    app.component("TextureConfigFormat", TextureConfigFormat);
-    app.component("SpritesTextureConfigFormat", SpritesTextureConfigFormat);
-    app.component("BlockTextureConfigFormat", BlockTextureConfigFormat);
-    app.component("FluidTextureConfigFormat", FluidTextureConfigFormat);
+    app.component("TextureConfigFormat-0-10", TextureConfigFormat_0_10);
+    app.component("SpritesTextureConfigFormat-0-10", SpritesTextureConfigFormat_0_10);
+    app.component("BlockTextureConfigFormat-0-10", BlockTextureConfigFormat_0_10);
+    app.component("FluidTextureConfigFormat-0-10", FluidTextureConfigFormat_0_10);
+
+    app.component("TextureConfigFormat-0-11", TextureConfigFormat_0_11);
+    app.component("SpritesTextureConfigFormat-0-11", SpritesTextureConfigFormat_0_11);
+    app.component("BlockTextureConfigFormat-0-11", BlockTextureConfigFormat_0_11);
+    app.component("FluidTextureConfigFormat-0-11", FluidTextureConfigFormat_0_11);
 
     app.component("ColourSourceFormat", ColourSourceFormat);
     app.component("ConstantColourSourceFormat", ConstantColourSourceFormat);

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { commonProps } from "../../../util/CommonFormatComponentProps.ts";
-import SpinConfigFormat from "./SpinConfigFormat.vue";
+import RenderConfigFormat from "./RenderConfigFormat.vue";
+import SpinConfigFormat from "./SpinConfigFormat-0-11.vue";
 
 const props = defineProps(commonProps("[html]<i>Particle Appearance</i>"));
 </script>
@@ -8,6 +9,7 @@ const props = defineProps(commonProps("[html]<i>Particle Appearance</i>"));
 <template>
   <TreeGroup :colour="props.colour" :name="props.name" :desc="props.desc">
     <TextureConfigFormat name="texture_config"></TextureConfigFormat>
+    <RenderConfigFormat name="render_config"></RenderConfigFormat>
     <ColourSourceFormat name="colour" desc="Optional, defaults to a constant white colour (effectively no tint). A colour source to tint this particle with"></ColourSourceFormat>
     <TreeField name="light_emission" desc="[html]Optional, defaults to <code>0</code>. An int between <code>0</code> and <code>15</code> (inclusive). The minimum light value the particle can be"></TreeField>
     <SpinConfigFormat name="spin_config" desc="Optional, defaults to no rotation. Defines how the particle model should rotate"></SpinConfigFormat>

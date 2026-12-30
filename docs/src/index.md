@@ -27,5 +27,5 @@ features:
 ---
 
 ::: danger
-This documentation is still a WIP! Many things are incomplete or missing!
+This mod is still a WIP! Things are subject to change in future versions!
 :::

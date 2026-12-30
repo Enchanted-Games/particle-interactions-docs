@@ -68,10 +68,6 @@ How bouncy the particle is when hitting a surface.
 
 ### `physics/bounciness_decay`
 
-::: warning
-This component was added in Particle Interactions `v0.10.2`
-:::
-
 How much the bounciness should change over time. This value is multiplied with bounciness every time the particle bounces.
 
 <FloatProviderFormat name=""></FloatProviderFormat>
@@ -87,10 +83,6 @@ If this component is not explicitly set, it is set to `true` when `physics/frict
 ### `physics/wind_config`
 
 Config for wind to be applied to the particle.
-
-::: warning
-`flow_acceleration` does not allow negative values in Particle Interactions `v0.10.1` or lower. Packs will still load with negative values, however particles won't be affected by negative wind values.
-:::
 
 <TreeGroup desc="root">
     <TreeGroup name="swirl" desc="Optional. Makes the particle move in a swirling motion, similar to floating ember particles from the mod, or falling leaves in vanilla.">
@@ -116,23 +108,7 @@ A [particle appearance](/rp/particle-appearances) to use for the particle.
 
 <TreeGroup icon="particle-interactions-id" name="" desc="The id of a particle appearance."></TreeGroup>
 
-### `lifetime_events`
-
-::: warning
-This component was removed in Particle Interactions v0.10.2 and replaced with `events`
-:::
-
-A list of [lifetime events](/rp/events).
-
-<TreeGroup icon="list" name="" desc="root">
-    <EventFormat name="" desc="A lifetime event"></EventFormat>
-</TreeGroup>
-
 ### `events`
-
-::: warning
-This component was added in Particle Interactions v0.10.2
-:::
 
 A list of [events](/rp/events).
 

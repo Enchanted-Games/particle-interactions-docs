@@ -8,13 +8,13 @@ If two resourcepacks define a particle appearance with the same namespace and id
 
 ## JSON format
 
-<ParticleAppearanceFormat></ParticleAppearanceFormat>
+<ParticleAppearanceFormat-0-11></ParticleAppearanceFormat-0-11>
 
 ## Texture config types
 
 ### `sprites` type
 
-<SpritesTextureConfigFormat name="" desc="fields"></SpritesTextureConfigFormat>
+<SpritesTextureConfigFormat-0-11 name="" desc="fields"></SpritesTextureConfigFormat-0-11>
 
 ### `block_texture` type
 
@@ -22,7 +22,7 @@ Uses the particle texture for the current block if the particle has been spawned
 
 For this type, the translucency is calculated automatically. The `layer` field is only used to control the back face rendering of the particle unless the fallback sprites are being used.
 
-<BlockTextureConfigFormat name="" desc="fields"></BlockTextureConfigFormat>
+<BlockTextureConfigFormat-0-11 name="" desc="fields"></BlockTextureConfigFormat-0-11>
 
 ### `fluid_texture` type
 
@@ -30,7 +30,7 @@ Uses either the still or flowing texture for the current fluid if the particle h
 
 For this type, the translucency is calculated automatically. The `layer` field is only used to control the back face rendering of the particle unless the fallback sprites are being used.
 
-<FluidTextureConfigFormat name="" desc="fields"></FluidTextureConfigFormat>
+<FluidTextureConfigFormat-0-11 name="" desc="fields"></FluidTextureConfigFormat-0-11>
 
 ## Colour source types
 
