@@ -3,6 +3,7 @@ import { h } from "vue";
 import type { Theme } from "vitepress";
 import DefaultTheme from "vitepress/theme";
 import VersionSwitcher from "@viteplus/versions/components/version-switcher.component.vue";
+import { installVersionFallback } from "@viteplus/versions/fallback";
 import Preview from "../components/Preview.vue";
 import TreeGroup from "../components/TreeGroup.vue";
 import TreeField from "../components/TreeField.vue";
@@ -101,6 +102,8 @@ export default {
   },
   enhanceApp({ app, router, siteData }) {
     app.component("VersionSwitcher", VersionSwitcher);
+    installVersionFallback(router, siteData);
+
     app.component("Preview", Preview);
     app.component("TreeGroup", TreeGroup);
     app.component("TreeField", TreeField);

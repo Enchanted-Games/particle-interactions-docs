@@ -2,6 +2,7 @@ import { defineVersionedConfig } from "@viteplus/versions";
 import { latest, sidebars } from "./versions.mjs";
 
 export const githubPage: string = "https://github.com/Enchanted-Games/particle-interactions-docs";
+const pagesAlwaysOnLatest: string[] = ["index.md", "mod-features.md", "about.md"]
 
 // https://vitepress.dev/reference/site-config
 export default defineVersionedConfig({
@@ -11,6 +12,7 @@ export default defineVersionedConfig({
   // Version configuration
   versionsConfig: {
     current: latest,
+    latest: latest,
     versionSwitcher: false,
 
     hooks: {

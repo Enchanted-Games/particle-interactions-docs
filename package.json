@@ -1,7 +1,7 @@
 {
   "devDependencies": {
     "vitepress": "2.0.0-alpha.17",
-    "vue": "^3.5.39"
+    "vue": "^3.5.48"
   },
   "scripts": {
     "docs:dev": "vitepress dev docs",
@@ -9,6 +9,7 @@
     "docs:preview": "vitepress preview docs"
   },
   "dependencies": {
-    "@viteplus/versions": "^2.0.6"
+    "@viteplus/versions": "^3.3.0",
+    "typescript": "^7.1.2"
   }
 }
