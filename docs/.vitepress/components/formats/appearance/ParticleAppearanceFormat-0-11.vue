@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { commonProps } from "../../../util/CommonFormatComponentProps.ts";
 import RenderConfigFormat from "./RenderConfigFormat.vue";
-import SpinConfigFormat from "./SpinConfigFormat.vue";
+import SpinConfigFormat from "./SpinConfigFormat-0-11.vue";
 
 const props = defineProps(commonProps("[html]<i>Particle Appearance</i>"));
 </script>
