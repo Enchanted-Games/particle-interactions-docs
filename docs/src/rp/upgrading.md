@@ -40,6 +40,90 @@ To update this to v0.11, remove the old fields from the texture config and add t
 ```
 You can find more information about the format of `render_config` on the [particle appearances](/rp/particle-appearances.md) page
 
+### [Events](/rp/events.md)
+- The `multiplier` and `use_initial_value` fields have been removed from all the `age_based_x` event actions (`age_based_scale`, `age_based_alpha`, and `age_based_light_emission`). This functionality can be achieved with two new fields: `remap_min` and `remap_max`.
+    - These fields let you have much more control over what value the action interpolates to and from, instead of being limited to interpolating from some value to `0`
+
+#### Updgrading a multplier
+To upgrade from a static multiplier, for example the following:
+```json
+"action": {
+    "type": "age_based_scale",
+    "multiplier": 5,
+    "lifetime_percentage_range": [
+        0.65,
+        1
+    ]
+}
+```
+
+Replace the `multiplier` field with `remap_min` and `remap_max` set to the following, where `remap_max` is equal to what `multiplier` was:
+```json
+"action": {
+    "type": "age_based_scale",
+    "remap_min": 5,
+    "remap_max": 0,
+    "lifetime_percentage_range": [
+        0.65,
+        1
+    ]
+}
+```
+
+#### Upgrading an initial value
+If you did not specify a multiplier, but did set `use_initial_value` to `true`, you can simply remove the `use_initial_value` field as this is now the default behaviour. 
+```json
+"action": {
+    "type": "age_based_scale",
+    "use_initial_value": true,
+    "lifetime_percentage_range": [
+        0.65,
+        1
+    ]
+}
+```
+The upgraded result of this example would be:
+```json
+"action": {
+    "type": "age_based_scale",
+    "lifetime_percentage_range": [
+        0.65,
+        1
+    ]
+}
+```
+
+#### Upgrading an initial value and multiplier
+If you set `use_initial_value` to `true` and specified a `multiplier`, then you can use the `modify_initial` particle property value for `remap_max`
+```json
+"action": {
+    "type": "age_based_scale",
+    "multiplier": 5,
+    "use_initial_value": true,
+    "lifetime_percentage_range": [
+        0.65,
+        1
+    ]
+}
+```
+This upgraded result of this example would be: 
+```json
+"action": {
+    "type": "age_based_scale",
+    "remap_min": {
+        "value": "modify_initial",
+        "modifier": {
+            "multiply": 5
+        }
+    },
+    "remap_max": 0,
+    "lifetime_percentage_range": [
+        0.65,
+        1
+    ]
+}
+```
+
 ### Spark model scale
 
 The model size of the `spark_shape` particle behaviour type has been adjusted to match standard billboard particles more closely.To update your scale values divide them by `3`, so a scale value of `6` should be changed to `2` in v0.11.
@@ -54,8 +138,8 @@ The model size of the `spark_shape` particle behaviour type has been adjusted to
 - Added a new optional field to the `spin_config` field: `spin_while_on_ground`. When set to `true` the particle can spin while it is on the floor, the default is `false`
 
 ### [Events](/rp/events.md)
-- All `age_based_x` event actions have two new optional fields: `remap_min` and `remap_max`. These let you configure what value the action interpolates to and from, instead of being hardcoded to interpolate from the initial value to `0`
 - Added a new event action: `set_facing_camera_mode`
+    
 
 ### [Particle tweakers](/rp/particle-tweakers.md)
 

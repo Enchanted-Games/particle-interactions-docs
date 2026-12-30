@@ -130,6 +130,7 @@ For a particle with lifetime `100`, age of `75`, initial scale of `1`, `multipli
     <TreeField name="multiplier" icon="float" desc="[html]Optional, defaults to <code>1</code>."></TreeField>
     <TreeField name="use_initial_value" icon="bool" desc="[html]Optional, defaults to <code>true</code>. If true, also uses the scale value from the particle appearance as a multiplier."></TreeField>
     <FloatRangeFormat name="lifetime_percentage_range"></FloatRangeFormat>
+    <TreeField name="remap_min" icon="float" desc="[html]Optional, defaults to <code>1</code>."></TreeField>
 </TreeGroup>
 
 ### `age_based_light_emission` type
@@ -194,3 +195,7 @@ Spawns a particle relative to the particles' current position.
 ### `kill` type
 
 Removes the particle. Has no additional fields.
+
+## Particle property values
+
+
